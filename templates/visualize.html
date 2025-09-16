@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visualize</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Keyword Frequencies</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+
+    {% if not has_data %}
+        <p>No data to visualize yet. Ask a question or upload documents first.</p>
+    {% else %}
+        <canvas id="chart" width="800" height="400"></canvas>
+        <script>
+            (function(){
+                const labels = {{ labels|tojson }};
+                const counts = {{ counts|tojson }};
+                const el = document.getElementById('chart');
+                if (!window.Chart || !el || labels.length === 0) {
+                    console.warn('Visualization prerequisites missing.');
+                    return;
+                }
+                new Chart(el, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Frequency',
+                            data: counts,
+                            backgroundColor: 'rgba(54, 162, 235, 0.5)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: { y: { beginAtZero: true, precision: 0 } }
+                    }
+                });
+            })();
+        </script>
+    {% endif %}
+</body>
+</html>

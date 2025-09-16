@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+</head>
+<body>
+    <h1>Your History</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+    <ul>
+        {% for item in items %}
+            <li>
+                <div><strong>When:</strong> {{ item.created_at }}</div>
+                <div><strong>Help Type:</strong> {{ item.help_type }}</div>
+                <div><strong>Query:</strong> {{ item.user_query }}</div>
+                <div><strong>Response:</strong> {{ item.response[:300] }}{% if item.response and item.response|length > 300 %}...{% endif %}</div>
+                <div>
+                    <form method="POST" action="{{ url_for('feedback') }}">
+                        <input type="hidden" name="interaction_id" value="{{ item.id }}"/>
+                        <label>Rate:</label>
+                        <select name="rating">
+                            <option value="">--</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                        </select>
+                        <button type="submit">Submit</button>
+                        <a href="{{ url_for('export', interaction_id=item.id) }}">Download TXT</a>
+                        <a href="{{ url_for('export', interaction_id=item.id) }}?format=docx">Download DOCX</a>
+                    </form>
+                </div>
+            </li>
+        {% else %}
+            <li>No history yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

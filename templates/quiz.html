@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Generate Quiz / MCQs</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+    <form method="POST">
+        <label>Topic</label>
+        <input type="text" name="topic" />
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if content %}
+        <h2>Generated Quiz</h2>
+        <pre style="white-space: pre-wrap">{{ content }}</pre>
+    {% endif %}
+</body>
+</html>

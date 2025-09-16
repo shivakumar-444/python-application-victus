@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+    <ul>
+        <li>Total Users: {{ users }}</li>
+        <li>Total Documents: {{ docs }}</li>
+        <li>Total Interactions: {{ interactions }}</li>
+        <li>Average Rating: {{ avg_rating }}</li>
+    </ul>
+</body>
+</html>

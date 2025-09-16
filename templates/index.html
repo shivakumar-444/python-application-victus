@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personalized Learning Assistant</title>
+</head>
+<body>
+    <h1>🎓 Personalized Learning System - Educational Assistant</h1>
+
+    <nav>
+        <a href="{{ url_for('history') }}">History</a> |
+        <a href="{{ url_for('quiz') }}">Quiz</a> |
+        <a href="{{ url_for('summarize') }}">Summarize</a> |
+        <a href="{{ url_for('visualize') }}">Visualize</a> |
+        <a href="{{ url_for('admin') }}">Admin</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Interaction Type:</label>
+        <select name="interaction_type">
+            <option>Select</option>
+            <option>Ask directly</option>
+            <option>I have material to upload</option>
+        </select><br><br>
+
+        <label>Help Type:</label>
+        <select name="help_type">
+            <option>Select</option>
+            <option>Assignment</option>
+            <option>Exam Questions</option>
+            <option>Interview Questions</option>
+            <option>Topic Explanations</option>
+        </select><br><br>
+
+        <label>Upload Document:</label>
+        <input type="file" name="uploaded_file"><br><br>
+
+        <label>Enter your question or topic:</label><br>
+        <textarea name="query" rows="5" cols="50"></textarea><br><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+          <li><strong>{{ category.title() }}:</strong> {{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if response %}
+        <h2>📘 AI-Generated Content</h2>
+        <div>{{ response|safe }}</div>
+    {% endif %}
+</body>
+</html>

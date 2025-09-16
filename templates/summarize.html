@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Summarize</title>
+</head>
+<body>
+    <h1>Summarize Documents</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+    <form method="POST">
+        <label>Topic (optional)</label>
+        <input type="text" name="topic" />
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+        <h2>Summary</h2>
+        <pre style="white-space: pre-wrap">{{ summary }}</pre>
+    {% endif %}
+</body>
+</html>
